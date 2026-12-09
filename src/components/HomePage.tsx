@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { api } from '../lib/api.ts';
 import type { PublicOverviewResponse } from '../lib/api.ts';
+import heroCampusImg from '../assets/images/hero_campus_learning_1796803484078.jpg';
+import aboutOfficeImg from '../assets/images/about_academic_office_1796803485874.jpg';
 
 interface HomePageProps {
   onOpenAuth: (mode: 'login' | 'register') => void;
@@ -176,7 +178,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAuth, onOpenXamppKit }
                 <div className="h-full min-h-[280px] rounded-xl overflow-hidden border border-slate-200 bg-blue-950">
                   {!heroImgFailed ? (
                     <img
-                      src="/src/assets/images/hero_campus_learning_1796803484078.jpg"
+                      src={heroCampusImg}
                       alt="University students collaborating inside a bright blue and white campus atrium"
                       referrerPolicy="no-referrer"
                       onError={() => setHeroImgFailed(true)}
@@ -234,7 +236,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAuth, onOpenXamppKit }
               <div className="rounded-xl overflow-hidden border border-slate-200 bg-white aspect-[4/3]">
                 {!aboutImgFailed ? (
                   <img
-                    src="/src/assets/images/about_academic_office_1796803485874.jpg"
+                    src={aboutOfficeImg}
                     alt="Faculty and academic administration office with organized records"
                     referrerPolicy="no-referrer"
                     onError={() => setAboutImgFailed(true)}

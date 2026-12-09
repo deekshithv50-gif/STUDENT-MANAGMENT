@@ -322,7 +322,8 @@ export const FeesManagement: React.FC<FeesManagementProps> = ({
                 <input
                   type="number"
                   required
-                  min={1}
+                  step="any"
+                  min={0.01}
                   max={payingFee.pendingAmount}
                   value={payAmount}
                   onChange={(e) => setPayAmount(Number(e.target.value))}

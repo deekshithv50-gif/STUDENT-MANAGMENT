@@ -66,14 +66,24 @@ export const PhpXamppKitView: React.FC<PhpXamppKitViewProps> = ({ standalone = f
               PDO database connector, authentication scripts, and REST CRUD handlers for local XAMPP hosting.
             </p>
           </div>
-          <a
-            href="/api/php-kit/download-sql"
-            download="student_management_system.sql"
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg whitespace-nowrap shrink-0"
+          <button
+            type="button"
+            onClick={() => {
+              const sqlFile = files.find((f) => f.path.endsWith('.sql'));
+              if (!sqlFile) return;
+              const blob = new Blob([sqlFile.content], { type: 'application/sql;charset=utf-8' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'student_management_system.sql';
+              a.click();
+              URL.revokeObjectURL(url);
+            }}
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>Download .SQL File</span>
-          </a>
+          </button>
         </div>
 
         {/* Folder Tree + Code Viewer */}

@@ -21,6 +21,7 @@ export const CoursesManagement: React.FC<CoursesManagementProps> = ({
   const [courseModalOpen, setCourseModalOpen] = useState(false);
   const [classModalOpen, setClassModalOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
 
   // Course form
   const [code, setCode] = useState('');
@@ -43,6 +44,7 @@ export const CoursesManagement: React.FC<CoursesManagementProps> = ({
   async function handleCreateCourse(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
+    setError('');
     try {
       await api.createCourse({
         code,
@@ -60,6 +62,8 @@ export const CoursesManagement: React.FC<CoursesManagementProps> = ({
       setName('');
       setDepartment('');
       setSubjectsCsv('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to create course.');
     } finally {
       setSaving(false);
     }
@@ -68,6 +72,7 @@ export const CoursesManagement: React.FC<CoursesManagementProps> = ({
   async function handleCreateClass(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
+    setError('');
     try {
       await api.createClass({
         name: className,
@@ -80,6 +85,8 @@ export const CoursesManagement: React.FC<CoursesManagementProps> = ({
       setClassModalOpen(false);
       setClassName('');
       setRoom('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to create class section.');
     } finally {
       setSaving(false);
     }
@@ -87,6 +94,11 @@ export const CoursesManagement: React.FC<CoursesManagementProps> = ({
 
   return (
     <div className="space-y-6">
+      {error && (
+        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+          {error}
+        </div>
+      )}
       {/* Courses Section */}
       <div className="rounded-xl bg-white border border-slate-200 overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">

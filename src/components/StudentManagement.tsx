@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { CreditCard, Edit2, Eye, Plus, Printer, Search, Trash2, X } from 'lucide-react';
+import { CreditCard, Edit2, Eye, Plus, Search, Trash2, X, Printer } from 'lucide-react';
 import { api } from '../lib/api.ts';
+import studentAvatarImg from '../assets/images/avatar_student_portrait_1796803486852.jpg';
 import type {
   AttendanceRecord,
   ClassSection,
@@ -139,6 +140,11 @@ export const StudentManagement: React.FC<StudentManagementProps> = ({
 
   return (
     <div className="space-y-5">
+      {error && !formOpen && (
+        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+          {error}
+        </div>
+      )}
       {/* Search, Filter & Add Bar */}
       <div className="p-4 rounded-xl bg-white border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-1 flex-wrap items-center gap-3">
@@ -600,7 +606,7 @@ export const StudentManagement: React.FC<StudentManagementProps> = ({
                 <div className="p-5 flex items-center gap-4">
                   <div className="w-20 h-24 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
                     <img
-                      src="/src/assets/images/avatar_student_portrait_1796803486852.jpg"
+                      src={studentAvatarImg}
                       alt={idCardStudent.fullName}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"

@@ -824,6 +824,10 @@ app.get('/api/php-kit/download-sql', (_req, res) => {
   res.send(sqlFile.content);
 });
 
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
+
 async function startServer(): Promise<void> {
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({

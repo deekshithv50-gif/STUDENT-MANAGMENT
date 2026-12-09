@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { BookOpen, Edit2, Eye, Plus, Search, Trash2, X } from 'lucide-react';
 import { api } from '../lib/api.ts';
+import teacherAvatarImg from '../assets/images/avatar_teacher_portrait_1796803487320.jpg';
 import type { Course, Teacher, UserRole } from '../types.ts';
 
 interface TeacherManagementProps {
@@ -112,10 +113,13 @@ export const TeacherManagement: React.FC<TeacherManagementProps> = ({
 
   async function handleDelete(id: string) {
     setSaving(true);
+    setError('');
     try {
       await api.deleteTeacher(id);
       if (viewing?.id === id) setViewing(null);
       await onRefresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to delete teacher.');
     } finally {
       setSaving(false);
     }
@@ -129,6 +133,11 @@ export const TeacherManagement: React.FC<TeacherManagementProps> = ({
 
   return (
     <div className="space-y-5">
+      {error && !modalOpen && (
+        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+          {error}
+        </div>
+      )}
       {/* Search & Add Bar */}
       <div className="p-4 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex flex-1 flex-wrap items-center gap-3">
@@ -396,7 +405,7 @@ export const TeacherManagement: React.FC<TeacherManagementProps> = ({
             <div className="p-6 space-y-4">
               <div className="flex items-center gap-4">
                 <img
-                  src="/src/assets/images/avatar_teacher_portrait_1796803487320.jpg"
+                  src={teacherAvatarImg}
                   alt={viewing.fullName}
                   referrerPolicy="no-referrer"
                   className="w-16 h-16 rounded-xl object-cover border border-slate-200"
