@@ -1,0 +1,6 @@
+{
+  "name": "Student Management System",
+  "description": "Academic operations platform for managing student records, daily attendance, examinations and grading, faculty assignments, and tuition fees.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
